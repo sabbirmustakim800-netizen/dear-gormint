@@ -18,4 +18,6 @@ Apple জানায়, দীর্ঘ সময় মোটরসাইক�
 
 ## বিল্ড করবেন যেভাবে
 
-Xcode-এ `DearGormint.xcodeproj` খুলুন। Bundle ID এখন `bd.priyosarkar.app` — নিজের Apple Developer টিম বেছে নিয়ে সাইন করে iPhone-এ চালান।
+**iPhone:** Xcode-এ `DearGormint.xcodeproj` খুলুন। Bundle ID এখন `bd.priyosarkar.app` — নিজের Apple Developer টিম বেছে নিয়ে সাইন করে iPhone-এ চালান।
+
+**Android:** Android Studio-তে `android/` ফোল্ডার খুলুন, অথবা `cd android && ./gradlew assembleDebug` চালান। APK পাবেন `android/app/build/outputs/apk/debug/app-debug.apk`-এ। Android ভার্সনের ফিচার iPhone-এর মতোই (ঝাঁকুনি গোনা, দূরত্ব, বিল, ইতিহাস, CSV শেয়ার)। রেকর্ডিং চলাকালে স্ক্রিন জেগে থাকে, তাই ফোন মাউন্ট করে অ্যাপ খোলা রাখুন। SDK: minSdk 26, targetSdk 35।

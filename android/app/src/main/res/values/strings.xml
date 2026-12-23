@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">প্রিয় সরকার</string>
+    <string name="file_provider_authority">bd.priyosarkar.app.files</string>
+</resources>
