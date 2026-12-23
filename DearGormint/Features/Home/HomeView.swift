@@ -26,17 +26,17 @@ struct HomeView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Dear Gormint")
+                Text("প্রিয় সরকার")
                     .font(.plex(.headline, .bold))
-                Text("Bengaluru")
+                Text("বাংলাদেশ")
                     .font(.plex(.caption))
                     .foregroundStyle(Color.receiptMuted)
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text("The bump bill")
+                Text("গর্তের বিল")
                     .font(.plex(.largeTitle, .medium))
                     .accessibilityAddTraits(.isHeader)
-                Text("Bengaluru roads. My lower back says thanks.")
+                Text("ঢাকার রাস্তা। আমার কোমর বলে—ধন্যবাদ।")
                     .font(.plex(.subheadline))
                     .foregroundStyle(Color.receiptMuted)
             }
@@ -45,12 +45,12 @@ struct HomeView: View {
 
     private var receipt: some View {
         VStack(alignment: .leading, spacing: DearGormintLayout.itemSpacing) {
-            ImpactCost(title: "ESTIMATED TOTAL", amount: store.totalClaimed)
-            Text("\(store.rides.count) rides · \(store.totalEvents) jhatkas")
+            ImpactCost(title: "মোট আনুমানিক", amount: store.totalClaimed)
+            Text("\(store.rides.count) ট্রিপ · \(store.totalEvents) ঝাঁকুনি")
                 .font(.plex(.caption))
             Divider()
             recentRides
-            Text("Estimated from the bumps your phone recorded.")
+            Text("ফোনে রেকর্ড করা ঝাঁকুনি থেকে হিসাব করা হয়েছে।")
                 .font(.plex(.footnote))
                 .foregroundStyle(.secondary)
         }
@@ -62,7 +62,7 @@ struct HomeView: View {
             session.startRide()
         } label: {
             HStack {
-                Label("Start Ride", systemImage: "location.fill")
+                Label("রাইড শুরু করুন", systemImage: "location.fill")
                 Spacer()
                 Image(systemName: "arrow.up.right")
                     .accessibilityHidden(true)
@@ -82,9 +82,9 @@ struct HomeView: View {
     private var recentRides: some View {
         VStack(alignment: .leading, spacing: 0) {
             if store.rides.isEmpty {
-                Text("No rides yet")
+                Text("এখনো কোনো ট্রিপ নেই")
                     .font(.plex(.subheadline, .medium))
-                Text("Take the road you usually warn people about.")
+                Text("যে রাস্তার ব্যাপারে আপনি সবাইকে সাবধান করেন, সেদিকেই একবার যান।")
                     .font(.plex(.caption))
                     .foregroundStyle(Color.receiptMuted)
                     .padding(.top, 4)
@@ -113,7 +113,7 @@ struct HomeView: View {
 
     private var safetyNote: some View {
         Label(
-            "Use a vibration-dampening mount. Mount before moving and use the phone only when stopped.",
+            "ভাইব্রেশন-ড্যাম্পিং মাউন্ট ব্যবহার করুন। চলার আগেই মাউন্ট করুন, আর ফোন ব্যবহার করুন শুধু থেমে থাকা অবস্থায়।",
             systemImage: "exclamationmark.shield.fill"
         )
         .font(.plex(.caption))

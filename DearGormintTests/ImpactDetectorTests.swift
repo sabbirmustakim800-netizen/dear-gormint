@@ -100,9 +100,9 @@ private extension LocationSample {
     static func fixture(elapsedTime: TimeInterval, speed: Double) -> LocationSample {
         LocationSample(
             elapsedTime: elapsedTime,
-            latitude: 12.9716,
-            longitude: 77.5946,
-            altitude: 900,
+            latitude: 23.8103,
+            longitude: 90.4125,
+            altitude: 8,
             horizontalAccuracy: 5,
             speedMetersPerSecond: speed,
             course: 0

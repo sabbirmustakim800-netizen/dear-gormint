@@ -20,7 +20,7 @@ final class RideSessionController: ObservableObject {
     @Published private(set) var latestVerticalAcceleration = 0.0
     @Published private(set) var locationAccuracy: Double?
     @Published private(set) var isCalibrating = false
-    @Published private(set) var locationStatusText = "Location not started"
+    @Published private(set) var locationStatusText = "লোকেশন চালু হয়নি"
     @Published private(set) var errorMessage: String?
 
     private let store: RideStore
@@ -31,7 +31,7 @@ final class RideSessionController: ObservableObject {
 
     init(store: RideStore) {
         self.store = store
-        let queue = DispatchQueue(label: "in.deargormint.ride-processing", qos: .userInitiated)
+        let queue = DispatchQueue(label: "bd.priyosarkar.ride-processing", qos: .userInitiated)
         processingQueue = queue
         motionRecorder = MotionRecorder(callbackQueue: queue)
     }
@@ -67,7 +67,7 @@ final class RideSessionController: ObservableObject {
             )
         } catch {
             state = .idle
-            errorMessage = "Could not create the ride recording: \(error.localizedDescription)"
+            errorMessage = "ট্রিপের রেকর্ডিং বানানো যায়নি: \(error.localizedDescription)"
             return
         }
 
@@ -140,7 +140,7 @@ final class RideSessionController: ObservableObject {
         latestVerticalAcceleration = 0
         locationAccuracy = nil
         isCalibrating = true
-        locationStatusText = "Waiting for GPS permission"
+        locationStatusText = "GPS অনুমতির অপেক্ষায়"
         errorMessage = nil
     }
 
@@ -157,13 +157,13 @@ final class RideSessionController: ObservableObject {
     private func apply(locationStatus: LocationRecorder.Status) {
         locationStatusText = switch locationStatus {
         case .waitingForPermission:
-            "Waiting for location permission"
+            "লোকেশন অনুমতির অপেক্ষায়"
         case .recording:
-            "GPS recording"
+            "GPS রেকর্ড হচ্ছে"
         case .denied:
-            "GPS denied — motion only"
+            "GPS অনুমতি নেই — শুধু মোশন"
         case .unavailable(let message):
-            "GPS unavailable: \(message)"
+            "GPS নেই: \(message)"
         }
     }
 }
@@ -326,6 +326,6 @@ private final class RideProcessingContext: @unchecked Sendable {
 
     private func captureWriteWarning(_ error: Error) {
         guard writeWarning == nil else { return }
-        writeWarning = "The ride was saved, but raw CSV export may be incomplete: \(error.localizedDescription)"
+        writeWarning = "ট্রিপ সেভ হয়েছে, তবে কাঁচা CSV এক্সপোর্ট অসম্পূর্ণ হতে পারে: \(error.localizedDescription)"
     }
 }

@@ -8,9 +8,9 @@ enum MotionRecorderError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unavailable:
-            "Device Motion is unavailable on this iPhone."
+            "এই আইফোনে ডিভাইস মোশন নেই।"
         case .alreadyRecording:
-            "A motion recording is already active."
+            "একটা মোশন রেকর্ডিং আগে থেকেই চালু আছে।"
         }
     }
 }
@@ -22,7 +22,7 @@ final class MotionRecorder {
 
     init(callbackQueue: DispatchQueue) {
         let operationQueue = OperationQueue()
-        operationQueue.name = "in.deargormint.motion"
+        operationQueue.name = "bd.priyosarkar.motion"
         operationQueue.maxConcurrentOperationCount = 1
         operationQueue.qualityOfService = .userInitiated
         operationQueue.underlyingQueue = callbackQueue

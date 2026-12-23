@@ -20,7 +20,7 @@ struct RecordingView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: 8) {
                     stopButton
-                    Text("Use the phone only when stopped.")
+                    Text("ফোন ব্যবহার করুন শুধু থেমে থাকা অবস্থায়।")
                         .font(.plex(.footnote))
                         .foregroundStyle(.secondary)
                 }
@@ -30,7 +30,7 @@ struct RecordingView: View {
 
             if session.state == .stopping {
                 Color.black.opacity(0.7).ignoresSafeArea()
-                ProgressView("Saving ride…")
+                ProgressView("ট্রিপ সেভ হচ্ছে…")
                     .tint(.receiptInk)
                     .foregroundStyle(Color.receiptInk)
                     .padding(24)
@@ -41,14 +41,14 @@ struct RecordingView: View {
         .foregroundStyle(Color.receiptInk)
         .statusBarHidden()
         .confirmationDialog(
-            "Stop and save this ride?",
+            "ট্রিপ থামিয়ে সেভ করবেন?",
             isPresented: $isShowingStopConfirmation,
             titleVisibility: .visible
         ) {
-            Button("Stop Ride", role: .destructive) {
+            Button("রাইড থামান", role: .destructive) {
                 session.stopRide()
             }
-            Button("Keep Recording", role: .cancel) {}
+            Button("রেকর্ড চালু রাখুন", role: .cancel) {}
         }
     }
 
@@ -59,7 +59,7 @@ struct RecordingView: View {
                     .fill(.red)
                     .frame(width: 10, height: 10)
                     .accessibilityHidden(true)
-                Text(session.isCalibrating ? "CALIBRATING" : "RECORDING")
+                Text(session.isCalibrating ? "ক্যালিব্রেট হচ্ছে" : "রেকর্ড হচ্ছে")
                     .font(.plex(.caption, .bold))
                     .tracking(1.2)
             }
@@ -71,8 +71,8 @@ struct RecordingView: View {
 
     private var total: some View {
         VStack(alignment: .leading, spacing: DearGormintLayout.itemSpacing) {
-            ImpactCost(title: "The bump bill", amount: session.protestTotal)
-            Text("My lower back is also keeping count.")
+            ImpactCost(title: "গর্তের বিল", amount: session.protestTotal)
+            Text("আমার কোমরও হিসাব রাখছে।")
                 .font(.plex(.footnote))
                 .foregroundStyle(.secondary)
         }
@@ -81,15 +81,15 @@ struct RecordingView: View {
 
     private var primaryMetrics: some View {
         MetricGroup {
-            MetricTile(title: "Distance", value: DearGormintFormat.distance(session.distanceMeters))
-            MetricTile(title: "Jhatkas", value: "\(session.events.count)")
+            MetricTile(title: "দূরত্ব", value: DearGormintFormat.distance(session.distanceMeters))
+            MetricTile(title: "ঝাঁকুনি", value: "\(session.events.count)")
         }
     }
 
     private var sensorHealth: some View {
         VStack(alignment: .leading, spacing: DearGormintLayout.itemSpacing) {
             HStack {
-                Label("Sensor health", systemImage: "waveform.path.ecg")
+                Label("সেন্সরের অবস্থা", systemImage: "waveform.path.ecg")
                     .font(.plex(.subheadline, .medium))
                 Spacer()
                 Text("\(Int(session.estimatedSampleRate.rounded())) Hz")
@@ -104,14 +104,14 @@ struct RecordingView: View {
                 Text(session.locationStatusText)
                 Spacer()
                 if let accuracy = session.locationAccuracy {
-                    Text("±\(Int(accuracy.rounded())) m")
+                    Text("±\(Int(accuracy.rounded())) মি")
                 }
             }
             .font(.plex(.caption))
             .foregroundStyle(.secondary)
 
             if session.isCalibrating {
-                Text("Stay still for 3 seconds. Idling is fine.")
+                Text("৩ সেকেন্ড স্থির থাকুন। দাঁড়িয়ে থাকলেও চলবে।")
                     .font(.plex(.caption))
                     .foregroundStyle(Color.receiptInk)
             }
@@ -123,7 +123,7 @@ struct RecordingView: View {
     private var recentImpacts: some View {
         if !session.events.isEmpty {
             VStack(alignment: .leading, spacing: DearGormintLayout.itemSpacing) {
-                Text("Recent jhatkas")
+                Text("সাম্প্রতিক ঝাঁকুনি")
                     .font(.plex(.headline, .medium))
                 ForEach(session.events.suffix(3).reversed()) { event in
                     ImpactRow(event: event)
@@ -137,7 +137,7 @@ struct RecordingView: View {
         Button {
             isShowingStopConfirmation = true
         } label: {
-            Label("Stop Ride", systemImage: "stop.fill")
+            Label("রাইড থামান", systemImage: "stop.fill")
                 .font(.plex(.headline, .medium))
                 .frame(maxWidth: .infinity)
                 .frame(minHeight: 44)

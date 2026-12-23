@@ -54,20 +54,21 @@ extension Color {
 }
 
 enum DearGormintFormat {
-    static func rupees(_ amount: Int) -> String {
+    static func taka(_ amount: Int) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency
-        formatter.currencyCode = "INR"
-        formatter.locale = Locale(identifier: "en_IN")
+        formatter.currencyCode = "BDT"
+        formatter.currencySymbol = "৳"
+        formatter.locale = Locale(identifier: "bn_BD")
         formatter.maximumFractionDigits = 0
-        return formatter.string(from: NSNumber(value: amount)) ?? "₹\(amount)"
+        return formatter.string(from: NSNumber(value: amount)) ?? "৳\(amount)"
     }
 
     static func distance(_ meters: Double) -> String {
         if meters >= 1_000 {
-            return String(format: "%.1f km", meters / 1_000)
+            return String(format: "%.1f কিমি", meters / 1_000)
         }
-        return "\(Int(meters.rounded())) m"
+        return "\(Int(meters.rounded())) মি"
     }
 
     static func duration(_ duration: TimeInterval) -> String {
@@ -83,7 +84,7 @@ enum DearGormintFormat {
 
     static func speed(_ metersPerSecond: Double?) -> String {
         guard let metersPerSecond else { return "—" }
-        return String(format: "%.0f km/h", metersPerSecond * 3.6)
+        return String(format: "%.0f কিমি/ঘ", metersPerSecond * 3.6)
     }
 }
 
@@ -96,7 +97,7 @@ struct ImpactCost: View {
             Text(title)
                 .font(.plex(.caption, .bold))
                 .foregroundStyle(Color.receiptMuted)
-            Text(DearGormintFormat.rupees(amount))
+            Text(DearGormintFormat.taka(amount))
                 .font(.plex(.largeTitle, .bold))
                 .foregroundStyle(Color.receiptInk)
                 .monospacedDigit()
@@ -119,12 +120,12 @@ struct RideRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(ride.startedAt, format: .dateTime.day().month().year().hour().minute())
                     .font(.plex(.subheadline, .medium))
-                Text("\(DearGormintFormat.distance(ride.distanceMeters)) · \(DearGormintFormat.duration(ride.duration)) · \(ride.events.count) impacts")
+                Text("\(DearGormintFormat.distance(ride.distanceMeters)) · \(DearGormintFormat.duration(ride.duration)) · \(ride.events.count) ঝাঁকুনি")
                     .font(.plex(.caption))
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Text(DearGormintFormat.rupees(ride.protestTotal))
+            Text(DearGormintFormat.taka(ride.protestTotal))
                 .font(.plex(.subheadline, .medium))
                 .monospacedDigit()
                 .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: false)
@@ -178,14 +179,14 @@ struct ImpactRow: View {
                 .frame(width: 28)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(event.severity.title) impact")
+                Text("\(event.severity.title) ঝাঁকুনি")
                     .font(.plex(.subheadline, .medium))
-                Text("Score \(event.impactScore) · \(DearGormintFormat.duration(event.elapsedTime))")
+                Text("স্কোর \(event.impactScore) · \(DearGormintFormat.duration(event.elapsedTime))")
                     .font(.plex(.caption))
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Text(DearGormintFormat.rupees(ProtestRateCard.current.amount(for: event.severity)))
+            Text(DearGormintFormat.taka(ProtestRateCard.current.amount(for: event.severity)))
                 .font(.plex(.subheadline, .bold))
         }
     }

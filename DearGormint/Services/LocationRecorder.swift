@@ -32,7 +32,7 @@ final class LocationRecorder: NSObject, @preconcurrency CLLocationManagerDelegat
         self.onStatus = onStatus
 
         guard CLLocationManager.locationServicesEnabled() else {
-            onStatus(.unavailable("Location Services are disabled."))
+            onStatus(.unavailable("লোকেশন সার্ভিস বন্ধ আছে।"))
             return
         }
 
@@ -45,7 +45,7 @@ final class LocationRecorder: NSObject, @preconcurrency CLLocationManagerDelegat
         case .restricted, .denied:
             onStatus(.denied)
         @unknown default:
-            onStatus(.unavailable("Unknown location authorization state."))
+            onStatus(.unavailable("লোকেশনের অনুমতির অবস্থা বোঝা যায়নি।"))
         }
     }
 
@@ -64,7 +64,7 @@ final class LocationRecorder: NSObject, @preconcurrency CLLocationManagerDelegat
         case .notDetermined:
             onStatus?(.waitingForPermission)
         @unknown default:
-            onStatus?(.unavailable("Unknown location authorization state."))
+            onStatus?(.unavailable("লোকেশনের অনুমতির অবস্থা বোঝা যায়নি।"))
         }
     }
 

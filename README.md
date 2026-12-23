@@ -1,17 +1,21 @@
-# Dear Gormint
+# প্রিয় সরকার (Priyo Sarkar)
 
-I was frustrated with the bad roads in Bengaluru, so I built an app that bills the government for every pothole my bike hits.
+ঢাকার রাস্তার গর্তে frustrate হয়ে বানানো অ্যাপ — বাইক বা মোটরসাইকেলের প্রতিটি ঝাঁকুনির জন্য সরকারের কাছে বিল বের করে।
 
-I call it `Dear Gormint`. I mount my phone on the bike, hit Start Ride, and it keeps track of the jolts. One ride from Sarjapur Road to Indiranagar was 12.4 km. It recorded 42 jolts and came up with a bill of ₹2,453.
+ফোনটা বাইকে মাউন্ট করে **রাইড শুরু করুন** চাপলেই ঝাঁকুনি গোনা শুরু। উদাহরণ: মিরপুর রোড থেকে শাহবাগ ১২.৪ কিমি রাইডে ৪২টা ঝাঁকুনি ধরা পড়েছিল, বিল দাঁড়াল ৳২,৪৫৩।
 
-## Data and privacy
+## তথ্য ও গোপনীয়তা
 
-- No account or backend is used.
-- Ride summaries are stored as JSON in Application Support.
-- Full motion and location telemetry are streamed into per-ride CSV files.
-- Sharing occurs only through an explicit iOS share sheet action.
-- Deleting a ride deletes its summary and CSV directory.
+- কোনো অ্যাকাউন্ট বা সার্ভার নেই।
+- ট্রিপের সারাংশ JSON আকারে Application Support-এ থাকে।
+- মোশন ও লোকেশনের পূর্ণ ডেটা প্রতি ট্রিপের CSV ফাইলে লেখা হয়।
+- শুধু আপনি وقتی শেয়ার বোতাম চাপবেন তখনই তথ্য শেয়ার হয়।
+- ট্রিপ মুছলে তার সারাংশ ও CSV ফোল্ডার দুটোই মুছে যায়।
 
-## Motorcycle warning
+## মোটরসাইকেল সতর্কতা
 
-Apple warns that prolonged high-amplitude motorcycle vibration may degrade some iPhone camera stabilization and autofocus systems. Use a vibration-dampening mount, understand the hardware risk, and avoid unnecessary prolonged exposure.
+Apple জানায়, দীর্ঘ সময় মোটরসাইকেলের উচ্চ-মাত্রার কম্পনে আইফোনের ক্যামেরা স্ট্যাবিলাইজেশন ও অটোফোকাস ক্ষতিগ্রস্ত হতে পারে। ভাইব্রেশন-ড্যাম্পিং মাউন্ট ব্যবহার করুন, ঝুঁকি বুঝে নিন, আর দরকার ছাড়া দীর্ঘ সময় রাইডে ফোন মাউন্ট করে রাখবেন না।
+
+## বিল্ড করবেন যেভাবে
+
+Xcode-এ `DearGormint.xcodeproj` খুলুন। Bundle ID এখন `bd.priyosarkar.app` — নিজের Apple Developer টিম বেছে নিয়ে সাইন করে iPhone-এ চালান।

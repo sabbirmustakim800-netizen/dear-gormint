@@ -8,9 +8,9 @@ enum ImpactSeverity: String, Codable, CaseIterable, Hashable, Sendable {
 
     var title: String {
         switch self {
-        case .minor: "Minor"
-        case .major: "Major"
-        case .catastrophic: "Severe"
+        case .minor: "সামান্য"
+        case .major: "মাঝারি"
+        case .catastrophic: "তীব্র"
         }
     }
 

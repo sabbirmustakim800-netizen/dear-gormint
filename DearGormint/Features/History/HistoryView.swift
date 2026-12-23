@@ -41,7 +41,7 @@ struct HistoryView: View {
                         ))
                         .listRowBackground(Color.receiptPaper)
                     } header: {
-                        Text("Saved rides")
+                        Text("সেভ করা ট্রিপ")
                             .font(.plex(.headline, .medium))
                             .accessibilityAddTraits(.isHeader)
                             .padding(.bottom, 8)
@@ -62,13 +62,13 @@ struct HistoryView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Dear Gormint")
+                Text("প্রিয় সরকার")
                     .font(.plex(.headline, .bold))
-                Text("Bengaluru")
+                Text("বাংলাদেশ")
                     .font(.plex(.caption))
                     .foregroundStyle(Color.receiptMuted)
             }
-            Text("History")
+            Text("ইতিহাস")
                 .font(.plex(.largeTitle, .medium))
                 .accessibilityAddTraits(.isHeader)
         }
@@ -77,16 +77,16 @@ struct HistoryView: View {
 
     private var receipt: some View {
         VStack(alignment: .leading, spacing: DearGormintLayout.itemSpacing) {
-            ImpactCost(title: "ALL-TIME BUMP BILL", amount: store.totalClaimed)
-            Text("\(store.rides.count) rides · \(store.totalEvents) jhatkas")
+            ImpactCost(title: "সর্বকালের গর্তের বিল", amount: store.totalClaimed)
+            Text("\(store.rides.count) ট্রিপ · \(store.totalEvents) ঝাঁকুনি")
                 .font(.plex(.caption))
 
             if store.rides.isEmpty {
                 Divider()
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("No saved rides")
+                    Text("কোনো সেভ করা ট্রিপ নেই")
                         .font(.plex(.subheadline, .medium))
-                    Text("Maybe the roads are fine. We haven’t checked.")
+                    Text("হয়তো রাস্তা ঠিক আছে। আমরা যাচাই করিনি।")
                         .font(.plex(.caption))
                         .foregroundStyle(Color.receiptMuted)
                 }

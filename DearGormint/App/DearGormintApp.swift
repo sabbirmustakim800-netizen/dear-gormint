@@ -22,9 +22,9 @@ struct RootView: View {
     var body: some View {
         TabView {
             HomeView(store: store, session: session)
-                .tabItem { Label("Home", systemImage: "house") }
+                .tabItem { Label("হোম", systemImage: "house") }
             HistoryView(store: store)
-                .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
+                .tabItem { Label("ইতিহাস", systemImage: "clock.arrow.circlepath") }
         }
         .tint(.receiptInk)
         .font(.plex(.body))
@@ -33,12 +33,12 @@ struct RootView: View {
             RecordingView(session: session)
                 .interactiveDismissDisabled()
         }
-        .alert("Dear Gormint", isPresented: errorPresentation) {
-            Button("OK") {
+        .alert("প্রিয় সরকার", isPresented: errorPresentation) {
+            Button("ঠিক আছে") {
                 session.clearError()
             }
         } message: {
-            Text(session.errorMessage ?? "Unknown error")
+            Text(session.errorMessage ?? "অজানা সমস্যা")
         }
     }
 
